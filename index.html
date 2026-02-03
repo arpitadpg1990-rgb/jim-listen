@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Quiet Letter</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ffe8e8,#e8f0ff,#fef6e4);
+  font-family:'Inter', sans-serif;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  font-size:16px;
+  animation: floatUp 5s linear forwards;
+  opacity:0.6;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0); opacity:0;}
+  15%{opacity:0.6;}
+  100%{transform:translateY(-150px); opacity:0;}
+}
+
+/* scene */
+.scene{
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* letter box */
+.box{
+  position:absolute;
+  top:-120px;
+  font-size:48px;
+  animation: flyIn 1.2s ease forwards;
+}
+@keyframes flyIn{
+  to{top:80px;}
+}
+
+/* paper */
+.paper{
+  position:relative;
+  width:88%;
+  max-width:380px;
+  padding:34px 26px;
+  background:white;
+  border-radius:24px;
+  box-shadow:0 25px 50px rgba(0,0,0,0.18);
+  opacity:0;
+  transform:scaleY(0);
+  transform-origin:top;
+  transition:1.8s ease;
+  color:black;
+  text-align:center;
+}
+
+/* show paper */
+.paper.show{
+  opacity:1;
+  transform:scaleY(1);
+}
+
+/* corner flowers */
+.flower{
+  position:absolute;
+  font-size:22px;
+  opacity:0.7;
+}
+.flower.tl{ top:10px; left:12px; }
+.flower.tr{ top:10px; right:12px; }
+.flower.bl{ bottom:12px; left:12px; }
+.flower.br{ bottom:12px; right:12px; }
+
+/* butterfly */
+.butterfly{
+  font-size:30px;
+  margin-bottom:12px;
+  animation: flap 1.4s infinite ease-in-out;
+}
+@keyframes flap{
+  0%{transform:scaleX(1);}
+  50%{transform:scaleX(0.7);}
+  100%{transform:scaleX(1);}
+}
+
+/* text */
+.title{
+  font-family:'Playfair Display', serif;
+  font-size:18px;
+  margin-bottom:14px;
+}
+
+.text{
+  font-size:15px;
+  line-height:1.8;
+  white-space:pre-line;
+}
+
+.sign{
+  margin-top:16px;
+  font-family:'Playfair Display', serif;
+  font-size:14px;
+  opacity:0.7;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <!-- letter box -->
+  <div class="box">💌</div>
+
+  <!-- paper -->
+  <div class="paper" id="paper">
+
+    <!-- flowers -->
+    <div class="flower tl">🌸</div>
+    <div class="flower tr">🌼</div>
+    <div class="flower bl">🌷</div>
+    <div class="flower br">🌸</div>
+
+    <div class="butterfly">🦋</div>
+    <div class="title">Take a breath.</div>
+
+    <div class="text" id="text"></div>
+
+    <div class="sign">— quietly cheering for you, <b>Jimmy</b></div>
+  </div>
+
+</div>
+
+<script>
+// floating hearts
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.bottom="0px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},800);
+
+// typing text
+const message =
+`You’ve been holding a lot inside,
+and still showing up every day.
+
+That quiet effort matters
+more than you realize.
+
+This exam is just a moment,
+not the measure of you.
+
+Go in steady.
+Trust what you know.
+That’s enough.`;
+
+let i=0;
+const speed=40;
+const textEl=document.getElementById("text");
+
+function typeText(){
+  if(i<message.length){
+    textEl.innerHTML+=message.charAt(i);
+    i++;
+    setTimeout(typeText,speed);
+  }
+}
+
+// timing
+setTimeout(()=>{
+  document.getElementById("paper").classList.add("show");
+},1500);
+
+setTimeout(()=>{
+  typeText();
+},2600);
+</script>
+
+</body>
+</html>
